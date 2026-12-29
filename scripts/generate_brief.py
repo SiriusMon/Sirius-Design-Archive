@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sirius Design Archive (시리우스디자인아카이브) Generator
+Sirius Design Archive (시리우스 디자인 아카이브) Generator
 1. Fetches 6-category Korean & global cross-disciplinary design RSS feeds.
 2. Curates daily articles + Directing Tip + AI Tip via Gemini API.
 3. Researches a daily Brand Deep Dive (rotating across 5 archetypes:
@@ -769,7 +769,7 @@ def build_curation_prompt(
         for idx, c in enumerate(candidates)
     ]
 
-    return f"""당신은 개인 디자인 매거진 '시리우스디자인아카이브(Sirius Design Archive)'의 수석 에디터입니다.
+    return f"""당신은 개인 디자인 매거진 '시리우스 디자인 아카이브(Sirius Design Archive)'의 수석 에디터입니다.
 오늘은 {date_str} ({day_ko})입니다.
 
 아래 [독자 프로필]을 기준으로 [수집된 기사 후보]에서 오늘 읽을 만한 6대 분야 감도 브리핑 6~8편과, 실무에 바로 적용할 디렉팅 팁 1개 + AI 팁 1개를 작성해 주세요.

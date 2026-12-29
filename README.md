@@ -1,4 +1,4 @@
-# Sirius Design Archive (시리우스디자인아카이브)
+# Sirius Design Archive (시리우스 디자인 아카이브)
 
 패키지 디자이너에서 브랜딩·전사 디자인 총괄(CD)로 성장하기 위한 개인 일간 디자인 & 브랜드 아카이브입니다.
 

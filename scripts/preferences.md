@@ -1,4 +1,4 @@
-# 시리우스디자인아카이브 취향 프로필 (Sirius Design Archive Preferences)
+# 시리우스 디자인 아카이브 취향 프로필 (Sirius Design Archive Preferences)
 
 > 이 파일을 수정하고 커밋하면 다음 날 아침 브리핑 큐레이션과 브랜드 스터디 기준에 즉시 반영됩니다.
 
