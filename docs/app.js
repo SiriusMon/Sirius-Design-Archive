@@ -9,14 +9,13 @@
     brandsQuery: "",
     tipsFilter: "ALL",
     tipsQuery: "",
-    archiveQuery: "",
     issueCache: new Map(),
   };
 
   const els = {
-    archiveList: document.getElementById("archiveList"),
-    archiveSearchInput: document.getElementById("archiveSearchInput"),
-    issueCountLabel: document.getElementById("issueCountLabel"),
+    archiveStrip: document.getElementById("archiveStrip"),
+    archiveSelect: document.getElementById("archiveSelect"),
+    dateStripBar: document.getElementById("dateStripBar"),
     brandsCountBadge: document.getElementById("brandsCountBadge"),
     tipsCountBadge: document.getElementById("tipsCountBadge"),
     issueView: document.getElementById("issueView"),
@@ -29,7 +28,6 @@
     tipsList: document.getElementById("tipsList"),
     tipsSearchInput: document.getElementById("tipsSearchInput"),
     tipsFilterPills: document.getElementById("tipsFilterPills"),
-    mobileDateSelect: document.getElementById("mobileDateSelect"),
     prevIssueBtn: document.getElementById("prevIssueBtn"),
     nextIssueBtn: document.getElementById("nextIssueBtn"),
     themeToggle: document.getElementById("themeToggle"),
@@ -64,17 +62,17 @@
     return /^https?:\/\//i.test(trimmed) ? trimmed : "";
   }
 
-  function formatKoDate(dateStr, dayKo) {
+  function formatShortDate(dateStr, dayKo) {
     const parts = String(dateStr || "").split("-");
     if (parts.length !== 3) return dateStr;
     const shortDay = dayKo ? dayKo.slice(0, 1) : "";
-    return shortDay ? `${Number(parts[1])}월 ${Number(parts[2])}일 (${shortDay})` : `${Number(parts[1])}월 ${Number(parts[2])}일`;
+    return shortDay ? `${parts[1]}.${parts[2]} (${shortDay})` : `${parts[1]}.${parts[2]}`;
   }
 
   function formatFullKoDate(dateStr, dayKo) {
     const parts = String(dateStr || "").split("-");
     if (parts.length !== 3) return dateStr;
-    return `${parts[0]}년 ${Number(parts[1])}월 ${Number(parts[2])}일 ${dayKo || ""}`.trim();
+    return `${parts[0]}.${parts[1]}.${parts[2]} ${dayKo || ""}`.trim();
   }
 
   function renderReadableParagraphs(text, className = "") {
@@ -82,14 +80,12 @@
     if (!raw) return "";
     const cls = className ? ` class="${className}"` : "";
 
-    // 1. Respect explicit paragraph breaks if present
     let blocks = raw
       .split(/\n{2,}/)
       .map((b) => b.trim())
       .filter(Boolean);
 
-    // 2. Auto-split any dense single block (> 120 chars) cleanly every 2 Korean sentences
-    if (blocks.length === 1 && blocks[0].length > 120) {
+    if (blocks.length === 1 && blocks[0].length > 110) {
       const sentences = blocks[0]
         .split(/(?<=[.!?])\s+(?=[가-힣A-Za-z0-9'"(])/)
         .map((s) => s.trim())
@@ -146,6 +142,7 @@
     els.issueView.classList.toggle("hidden", view !== "issue");
     els.brandsView.classList.toggle("hidden", view !== "brands");
     els.tipsView.classList.toggle("hidden", view !== "tips");
+    els.dateStripBar.classList.toggle("hidden", view !== "issue");
 
     if (view === "brands") {
       renderBrandsGrid();
@@ -158,62 +155,49 @@
     }
   }
 
-  function renderArchiveSidebar() {
+  function renderDateStrip() {
     const issues = state.index.issues || [];
     const brands = state.index.brands || [];
     const tips = state.index.tips || [];
 
-    els.issueCountLabel.textContent = `${issues.length}건`;
     els.brandsCountBadge.textContent = String(brands.length);
     els.tipsCountBadge.textContent = String(tips.length * 2);
 
-    const q = state.archiveQuery.trim().toLowerCase();
-    const filtered = q
-      ? issues.filter((i) =>
-          `${i.date} ${i.headline} ${i.brand_name} ${i.brand_archetype}`.toLowerCase().includes(q)
-        )
-      : issues;
-
-    if (!filtered.length) {
-      els.archiveList.innerHTML = `<li class="rail-empty">검색 결과가 없습니다.</li>`;
-    } else {
-      els.archiveList.innerHTML = filtered
-        .map((item) => {
-          const active = item.date === state.currentDate && state.activeView === "issue";
-          return `
-            <li>
-              <button type="button" class="date-item ${active ? "active" : ""}" data-date="${escapeHtml(item.date)}">
-                <div class="date-item-top">
-                  <span>${escapeHtml(formatKoDate(item.date, item.day_of_week_ko))}</span>
-                  <span class="date-item-no">No.${item.edition_number || 1}</span>
-                </div>
-                <div class="date-item-sub">${escapeHtml(item.brand_name || item.headline)}</div>
-              </button>
-            </li>
-          `;
-        })
-        .join("");
-
-      els.archiveList.querySelectorAll(".date-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switchView("issue", false);
-          loadIssue(btn.dataset.date);
-        });
-      });
+    if (!issues.length) {
+      els.archiveStrip.innerHTML = `<span class="strip-loading">발행된 호가 없습니다</span>`;
+      return;
     }
 
-    els.mobileDateSelect.innerHTML = issues
+    els.archiveStrip.innerHTML = issues
+      .slice(0, 12)
+      .map((item, idx) => {
+        const active = item.date === state.currentDate;
+        const sep = idx > 0 ? `<span class="strip-sep">|</span>` : "";
+        return `
+          ${sep}
+          <button type="button" class="strip-item ${active ? "active" : ""}" data-date="${escapeHtml(item.date)}">
+            ${active ? `<span class="strip-dot" aria-hidden="true"></span>` : ""}
+            <span>${escapeHtml(formatShortDate(item.date, item.day_of_week_ko))} No.${item.edition_number || 1}</span>
+            <span class="strip-item-label">— ${escapeHtml(item.brand_name || item.headline)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    els.archiveStrip.querySelectorAll(".strip-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchView("issue", false);
+        loadIssue(btn.dataset.date);
+      });
+    });
+
+    els.archiveSelect.innerHTML = issues
       .map(
         (i) =>
-          `<option value="${escapeHtml(i.date)}" ${i.date === state.currentDate ? "selected" : ""}>${escapeHtml(formatKoDate(i.date, i.day_of_week_ko))} · No.${i.edition_number || 1}</option>`
+          `<option value="${escapeHtml(i.date)}" ${i.date === state.currentDate ? "selected" : ""}>No.${i.edition_number || 1} · ${escapeHtml(i.date)}</option>`
       )
       .join("");
 
-    updatePrevNextButtons();
-  }
-
-  function updatePrevNextButtons() {
-    const issues = state.index.issues || [];
     const idx = issues.findIndex((i) => i.date === state.currentDate);
     els.prevIssueBtn.disabled = idx < 0 || idx >= issues.length - 1;
     els.nextIssueBtn.disabled = idx <= 0;
@@ -227,6 +211,7 @@
     if (targetIdx >= 0 && targetIdx < issues.length) {
       switchView("issue", false);
       loadIssue(issues[targetIdx].date);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -235,7 +220,7 @@
     state.currentDate = dateStr;
     state.articleFilter = "ALL";
     history.replaceState(null, "", `#${dateStr}`);
-    renderArchiveSidebar();
+    renderDateStrip();
 
     if (state.issueCache.has(dateStr)) {
       state.currentIssue = state.issueCache.get(dateStr);
@@ -342,99 +327,105 @@
 
     const hasBrandPhoto = !!safeUrl(brand.image_url);
     const galleryImages = (brand.gallery_images || []).filter((g) => g && safeUrl(g.url));
-    const galleryHtml = galleryImages.length
+    const galleryBreakHtml = galleryImages.length
       ? `
-        <div class="brand-gallery count-${Math.min(galleryImages.length, 3)}">
-          ${galleryImages
-            .slice(0, 3)
-            .map(
-              (g) => `
-                <figure class="gallery-card">
-                  <div class="gallery-photo">${renderImage(g.url, g.caption_ko || brand.brand_name)}</div>
-                  ${g.caption_ko ? `<figcaption class="gallery-caption">${escapeHtml(g.caption_ko)}</figcaption>` : ""}
-                </figure>
-              `
-            )
-            .join("")}
+        <div class="wide-gallery-break">
+          <div class="brand-gallery count-${Math.min(galleryImages.length, 3)}">
+            ${galleryImages
+              .slice(0, 3)
+              .map(
+                (g) => `
+                  <figure class="gallery-card">
+                    <div class="gallery-photo">${renderImage(g.url, g.caption_ko || brand.brand_name)}</div>
+                    ${g.caption_ko ? `<figcaption class="gallery-caption">${escapeHtml(g.caption_ko)}</figcaption>` : ""}
+                  </figure>
+                `
+              )
+              .join("")}
+          </div>
         </div>
       `
       : "";
 
     els.issueContainer.innerHTML = `
       ${sampleNotice}
+
       <header class="issue-header">
-        <div class="issue-meta">
-          <strong>No.${issue.edition_number || 1}</strong>
-          <span>·</span>
-          <span>${escapeHtml(formatFullKoDate(issue.date, issue.day_of_week_ko))}</span>
-          <span>·</span>
-          <span>${escapeHtml(issue.fetched_sources_count ?? 0)}개 매체 수집</span>
-        </div>
+        <p class="issue-meta">No.${issue.edition_number || 1} · ${escapeHtml(formatFullKoDate(issue.date, issue.day_of_week_ko))} · ${escapeHtml(issue.fetched_sources_count ?? 0)}개 매체 수집</p>
         <h1 class="issue-headline">${escapeHtml(issue.headline || "")}</h1>
         <p class="issue-note">${escapeHtml(issue.editorial_note || "")}</p>
       </header>
 
-      <section class="section-block">
-        <div class="section-top">
-          <h2 class="section-title">오늘의 브랜드 스터디</h2>
+      ${
+        hasBrandPhoto
+          ? `
+            <figure class="wide-hero-figure">
+              <div class="brand-photo-wrap">${renderImage(brand.image_url, brand.brand_name)}</div>
+              <figcaption class="hero-caption">${escapeHtml(brand.brand_name || "")}${brand.iconic_signature ? ` — ${escapeHtml(brand.iconic_signature)}` : ""}</figcaption>
+            </figure>
+          `
+          : ""
+      }
+
+      <div class="prose-col">
+        <div class="brand-header-frame">
+          <div class="brand-header-top">
+            <span class="mono-kicker">오늘의 브랜드 스터디</span>
+            <div class="badge-line">
+              <span class="seed-badge brand">${escapeHtml(brand.archetype || "브랜드 스터디")}</span>
+              ${brand.industry ? `<span class="seed-badge neutral">${escapeHtml(brand.industry)}</span>` : ""}
+            </div>
+          </div>
+
+          <h2 class="brand-study-title">${escapeHtml(brand.brand_name || "")}</h2>
+          ${brand.iconic_signature ? `<p class="brand-signature">${escapeHtml(brand.iconic_signature)}</p>` : ""}
+
+          <dl class="meta-strip">
+            <div>
+              <dt>설립 / 기원</dt>
+              <dd>${escapeHtml(brand.founded_origin || "-")}</dd>
+            </div>
+            <div>
+              <dt>창립자 / 핵심 인물</dt>
+              <dd>${escapeHtml(brand.key_figure || "-")}</dd>
+            </div>
+            <div>
+              <dt>분석 유형</dt>
+              <dd>${escapeHtml(brand.archetype || "-")}</dd>
+            </div>
+          </dl>
         </div>
 
         ${
-          hasBrandPhoto
-            ? `<div class="brand-photo-wrap">${renderImage(brand.image_url, brand.brand_name)}</div>`
+          brand.history_and_story
+            ? `<article class="study-chapter"><h4>역사와 결정적 전환점</h4>${renderReadableParagraphs(brand.history_and_story)}</article>`
+            : ""
+        }
+      </div>
+
+      ${galleryBreakHtml}
+
+      <div class="prose-col">
+        ${
+          brand.design_dna
+            ? `<article class="study-chapter"><h4>디자인 DNA &amp; 아이콘</h4>${renderReadableParagraphs(brand.design_dna)}</article>`
             : ""
         }
 
-        <div class="badge-line">
-          <span class="seed-badge brand">${escapeHtml(brand.archetype || "브랜드 스터디")}</span>
-          ${brand.industry ? `<span class="seed-badge neutral">${escapeHtml(brand.industry)}</span>` : ""}
-        </div>
-
-        <h3 class="brand-study-title">${escapeHtml(brand.brand_name || "")}</h3>
-        ${brand.iconic_signature ? `<p class="brand-signature">${escapeHtml(brand.iconic_signature)}</p>` : ""}
-
-        <div class="meta-strip">
-          <div>
-            <span class="meta-label">설립 / 기원</span>
-            <span class="meta-value">${escapeHtml(brand.founded_origin || "-")}</span>
-          </div>
-          <div>
-            <span class="meta-label">창립자 / 핵심 인물</span>
-            <span class="meta-value">${escapeHtml(brand.key_figure || "-")}</span>
-          </div>
-          <div>
-            <span class="meta-label">분석 유형</span>
-            <span class="meta-value">${escapeHtml(brand.archetype || "-")}</span>
-          </div>
-        </div>
-
-        <div class="study-chapters">
-          ${
-            brand.history_and_story
-              ? `<div class="study-chapter"><h4>역사와 결정적 전환점</h4>${renderReadableParagraphs(brand.history_and_story)}</div>`
-              : ""
-          }
-          ${
-            brand.design_dna
-              ? `<div class="study-chapter"><h4>디자인 DNA &amp; 아이콘</h4>${renderReadableParagraphs(brand.design_dna)}</div>`
-              : ""
-          }
-          ${galleryHtml}
-          ${
-            brand.current_status_or_lesson
-              ? `<div class="study-chapter"><h4>현재 근황 &amp; 핵심 교훈</h4>${renderReadableParagraphs(brand.current_status_or_lesson)}</div>`
-              : ""
-          }
-        </div>
+        ${
+          brand.current_status_or_lesson
+            ? `<article class="study-chapter"><h4>현재 근황 &amp; 핵심 교훈</h4>${renderReadableParagraphs(brand.current_status_or_lesson)}</article>`
+            : ""
+        }
 
         ${
           brand.cd_takeaway
             ? `
-          <div class="cd-takeaway-box">
-            <div class="cd-takeaway-label">패키지 · 브랜딩 총괄(CD) 적용 포인트</div>
-            ${renderReadableParagraphs(brand.cd_takeaway, "cd-takeaway-text")}
-          </div>
-        `
+              <aside class="cd-takeaway-box">
+                <div class="cd-takeaway-label">패키지 · 브랜딩 총괄(CD) 적용 포인트</div>
+                ${renderReadableParagraphs(brand.cd_takeaway, "cd-takeaway-text")}
+              </aside>
+            `
             : ""
         }
 
@@ -444,52 +435,46 @@
             : ""
         }
 
-        ${
-          refsHtml
-            ? `<div class="ref-links-row"><span>참고 자료</span>${refsHtml}</div>`
-            : ""
-        }
-      </section>
+        ${refsHtml ? `<div class="ref-links-row"><span>참고 자료</span>${refsHtml}</div>` : ""}
 
-      <section class="section-block">
-        <div class="section-top">
-          <h2 class="section-title">오늘의 실무 팁 &amp; AI 한 스푼</h2>
-        </div>
+        <section class="prose-section">
+          <div class="section-top">
+            <h2 class="section-title">오늘의 실무 팁 &amp; AI 한 스푼</h2>
+          </div>
+          <div class="tips-grid">
+            <article class="tip-panel">
+              <div class="tip-top">
+                <span class="seed-badge brand">디렉팅 · 브랜딩 팁</span>
+              </div>
+              <h3 class="tip-title">${escapeHtml(dTip.title || "")}</h3>
+              <p class="tip-body">${escapeHtml(dTip.body || "")}</p>
+              ${dTip.action_item ? `<div class="tip-action"><strong>적용</strong>${escapeHtml(dTip.action_item)}</div>` : ""}
+            </article>
 
-        <div class="tips-grid">
-          <article class="tip-panel">
-            <div class="tip-top">
-              <span class="seed-badge brand">디렉팅 · 브랜딩 팁</span>
-            </div>
-            <h3 class="tip-title">${escapeHtml(dTip.title || "")}</h3>
-            <p class="tip-body">${escapeHtml(dTip.body || "")}</p>
-            ${dTip.action_item ? `<div class="tip-action"><strong>적용</strong>${escapeHtml(dTip.action_item)}</div>` : ""}
-          </article>
+            <article class="tip-panel">
+              <div class="tip-top">
+                <span class="seed-badge brand">AI × 디자인 팁</span>
+                ${aiTip.tool_or_keyword ? `<span class="seed-badge neutral">${escapeHtml(aiTip.tool_or_keyword)}</span>` : ""}
+              </div>
+              <h3 class="tip-title">${escapeHtml(aiTip.title || "")}</h3>
+              <p class="tip-body">${escapeHtml(aiTip.body || "")}</p>
+              ${aiTip.action_item ? `<div class="tip-action"><strong>실전</strong>${escapeHtml(aiTip.action_item)}</div>` : ""}
+            </article>
+          </div>
+        </section>
 
-          <article class="tip-panel">
-            <div class="tip-top">
-              <span class="seed-badge brand">AI × 디자인 팁</span>
-              ${aiTip.tool_or_keyword ? `<span class="seed-badge neutral">${escapeHtml(aiTip.tool_or_keyword)}</span>` : ""}
-            </div>
-            <h3 class="tip-title">${escapeHtml(aiTip.title || "")}</h3>
-            <p class="tip-body">${escapeHtml(aiTip.body || "")}</p>
-            ${aiTip.action_item ? `<div class="tip-action"><strong>실전</strong>${escapeHtml(aiTip.action_item)}</div>` : ""}
-          </article>
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="section-top">
-          <h2 class="section-title">오늘의 감도 브리핑 <span class="count-muted">${allArticles.length}</span></h2>
+        <section class="prose-section">
+          <div class="section-top">
+            <h2 class="section-title">오늘의 감도 브리핑 <span class="count-muted">${allArticles.length}</span></h2>
+          </div>
           <div class="chip-group" id="articleFilterPills">
             ${filterButtonsHtml}
           </div>
-        </div>
-
-        <div class="article-feed">
-          ${articlesHtml}
-        </div>
-      </section>
+          <div class="article-feed">
+            ${articlesHtml}
+          </div>
+        </section>
+      </div>
     `;
 
     wireImageFallbacks(els.issueContainer);
@@ -530,16 +515,15 @@
             </div>
             <div>
               <div class="pick-tile-meta">
-                <span>${escapeHtml(formatKoDate(b.date, b.day_of_week_ko))}</span>
+                <span class="mono-text">${escapeHtml(formatShortDate(b.date, b.day_of_week_ko))}</span>
                 <span>·</span>
                 <span class="meta-brand">${escapeHtml(b.archetype || "")}</span>
-                ${b.industry ? `<span>·</span><span>${escapeHtml(b.industry)}</span>` : ""}
               </div>
               <h3 class="pick-tile-title">${escapeHtml(b.brand_name || "")}</h3>
             </div>
             <p class="pick-tile-why">${escapeHtml(b.iconic_signature || b.cd_takeaway || "")}</p>
             <div class="pick-tile-links">
-              <button type="button" class="text-action jump-issue-btn" data-date="${escapeHtml(b.date)}">스터디 전문 보기</button>
+              <button type="button" class="text-action jump-issue-btn" data-date="${escapeHtml(b.date)}">스터디 전문 보기 →</button>
             </div>
           </article>
         `
@@ -591,12 +575,12 @@
         (t) => `
           <article class="tip-panel">
             <div class="tip-top">
-              <div class="badge-line" style="margin:0;">
+              <div class="badge-line">
                 <span class="seed-badge brand">${t.type === "AI" ? "AI × 디자인 팁" : "디렉팅 · 브랜딩 팁"}</span>
                 ${t.tool_or_keyword ? `<span class="seed-badge neutral">${escapeHtml(t.tool_or_keyword)}</span>` : ""}
               </div>
-              <button type="button" class="text-action muted jump-tip-date" data-date="${escapeHtml(t.date)}">
-                ${escapeHtml(formatKoDate(t.date, t.day))}
+              <button type="button" class="text-action muted mono-text jump-tip-date" data-date="${escapeHtml(t.date)}">
+                ${escapeHtml(formatShortDate(t.date, t.day))}
               </button>
             </div>
             <h3 class="tip-title">${escapeHtml(t.title)}</h3>
@@ -637,12 +621,7 @@
       if (latest) loadIssue(latest.date);
     });
 
-    els.archiveSearchInput.addEventListener("input", (e) => {
-      state.archiveQuery = e.target.value;
-      renderArchiveSidebar();
-    });
-
-    els.mobileDateSelect.addEventListener("change", (e) => loadIssue(e.target.value));
+    els.archiveSelect.addEventListener("change", (e) => loadIssue(e.target.value));
     els.prevIssueBtn.addEventListener("click", () => navigateRelative(-1));
     els.nextIssueBtn.addEventListener("click", () => navigateRelative(1));
 
@@ -692,13 +671,12 @@
       state.index = await resp.json();
     } catch {
       els.issueContainer.innerHTML = `<div class="state-box">아직 발행된 브리핑이 없습니다.</div>`;
-      els.archiveList.innerHTML = `<li class="rail-empty">내역 없음</li>`;
       return;
     }
 
     const issues = state.index.issues || [];
     if (!issues.length) {
-      renderArchiveSidebar();
+      renderDateStrip();
       els.issueContainer.innerHTML = `<div class="state-box">아직 발행된 호가 없습니다.</div>`;
       return;
     }
@@ -706,13 +684,13 @@
     const hash = window.location.hash.replace(/^#/, "");
     if (hash === "brands") {
       state.currentDate = issues[0].date;
-      renderArchiveSidebar();
+      renderDateStrip();
       switchView("brands", false);
       return;
     }
     if (hash === "tips") {
       state.currentDate = issues[0].date;
-      renderArchiveSidebar();
+      renderDateStrip();
       switchView("tips", false);
       return;
     }

@@ -6,22 +6,33 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
   <title>Sirius Design Archive — 시리우스 디자인 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
     as="style"
     crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   />
-  <link rel="stylesheet" href="./style.css?v=4" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css?v=5" />
 </head>
 <body>
-  <header class="app-bar">
-    <div class="app-bar-inner">
-      <div class="app-bar-left">
-        <a href="#latest" class="brand-logo" id="brandHomeLink">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>Sirius Design Archive</span>
-        </a>
+  <!-- Two-Tier Sticky Header (V0.1 Centered Quiet Reader) -->
+  <header class="site-header">
+    <div class="app-bar">
+      <div class="app-bar-inner">
+        <div class="brand-group">
+          <a href="#latest" class="brand-logo" id="brandHomeLink">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Sirius Design Archive</span>
+          </a>
+          <span class="brand-ko">시리우스 디자인 아카이브</span>
+        </div>
+
         <nav class="seed-tabs" aria-label="메인 탭">
           <button type="button" class="seed-tab active" data-view="issue">브리핑</button>
           <button type="button" class="seed-tab" data-view="brands">
@@ -31,54 +42,43 @@
             실무·AI 팁 <span class="tab-num" id="tipsCountBadge">0</span>
           </button>
         </nav>
-      </div>
 
-      <div class="app-bar-right">
-        <span class="pref-caption">시리우스 디자인 아카이브</span>
-        <button type="button" class="icon-btn" id="themeToggle" title="라이트/다크 모드" aria-label="테마 전환">
-          <span id="themeIcon">☾</span>
-        </button>
+        <div class="app-bar-right">
+          <button type="button" class="icon-btn" id="themeToggle" title="라이트/다크 모드" aria-label="테마 전환">
+            <span id="themeIcon">☾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Date Strip (Unified Desktop + Mobile) -->
+    <div class="date-strip" id="dateStripBar" aria-label="날짜별 아카이브">
+      <div class="date-strip-inner">
+        <div class="date-strip-scroll" id="archiveStrip">
+          <span class="strip-loading">불러오는 중...</span>
+        </div>
+        <div class="date-strip-controls">
+          <button type="button" class="strip-nav-btn" id="prevIssueBtn" title="이전 호 (←)" aria-label="이전 호" disabled>‹</button>
+          <button type="button" class="strip-nav-btn" id="nextIssueBtn" title="다음 호 (→)" aria-label="다음 호" disabled>›</button>
+          <select id="archiveSelect" class="strip-select" aria-label="전체 아카이브 날짜 선택"></select>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="page-shell">
-    <!-- Left Flat Date Rail -->
-    <aside class="date-rail" id="archiveSidebar" aria-label="날짜별 아카이브">
-      <div class="rail-header">
-        <span class="rail-title">날짜별 아카이브</span>
-        <span class="rail-count" id="issueCountLabel">0</span>
+  <main class="reader-stage" id="mainContent">
+    <!-- Daily Issue View -->
+    <section id="issueView" class="view-section">
+      <div id="issueContainer">
+        <div class="state-box">오늘의 시리우스 디자인 아카이브를 불러오고 있습니다...</div>
       </div>
-      <div class="rail-search">
-        <input
-          type="search"
-          id="archiveSearchInput"
-          placeholder="날짜, 브랜드, 키워드 검색"
-          aria-label="아카이브 검색"
-        />
-      </div>
-      <ul class="date-list" id="archiveList">
-        <li class="rail-empty">불러오는 중...</li>
-      </ul>
-    </aside>
+    </section>
 
-    <!-- Main Feed -->
-    <main class="main-feed" id="mainContent">
-      <!-- Daily Issue View -->
-      <section id="issueView" class="view-section">
-        <div class="mobile-date-bar">
-          <button type="button" class="chip-btn" id="prevIssueBtn" disabled>이전</button>
-          <select id="mobileDateSelect" aria-label="날짜 선택"></select>
-          <button type="button" class="chip-btn" id="nextIssueBtn" disabled>다음</button>
-        </div>
-        <div id="issueContainer">
-          <div class="state-box">오늘의 시리우스 디자인 아카이브를 불러오고 있습니다...</div>
-        </div>
-      </section>
-
-      <!-- All Brand Studies Archive -->
-      <section id="brandsView" class="view-section hidden">
+    <!-- All Brand Studies Archive -->
+    <section id="brandsView" class="view-section hidden">
+      <div class="prose-col">
         <header class="view-header">
+          <p class="mono-kicker">BRAND ARCHIVE</p>
           <h1 class="page-title">역대 브랜드 스터디</h1>
           <p class="page-desc">아이코닉 헤리티지부터 신세대 열풍의 현재, 흥망성쇠 해부까지 브랜드 아카이브가 쌓입니다.</p>
         </header>
@@ -99,12 +99,15 @@
             <button type="button" class="filter-chip" data-filter="크로스오버 영감">크로스오버 영감</button>
           </div>
         </div>
-        <div id="brandsGrid" class="picks-grid"></div>
-      </section>
+      </div>
+      <div id="brandsGrid" class="picks-grid wide-grid"></div>
+    </section>
 
-      <!-- All Directing & AI Tips Archive -->
-      <section id="tipsView" class="view-section hidden">
+    <!-- All Directing & AI Tips Archive -->
+    <section id="tipsView" class="view-section hidden">
+      <div class="prose-col">
         <header class="view-header">
+          <p class="mono-kicker">PRACTICE &amp; AI</p>
           <h1 class="page-title">실무 디렉팅 &amp; AI 팁 아카이브</h1>
           <p class="page-desc">패키지·브랜딩 총괄 실무와 AI 워크플로우에 바로 꺼내 쓸 수 있는 인사이트 모음입니다.</p>
         </header>
@@ -123,15 +126,17 @@
           </div>
         </div>
         <div id="tipsList" class="tips-archive-list"></div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <span>Sirius Design Archive · 평일 오전 8시 자동 업데이트</span>
-    <span class="footer-hint">키보드 <kbd>←</kbd> <kbd>→</kbd> 날짜 이동</span>
+    <div class="site-footer-inner">
+      <span class="mono-text">Sirius Design Archive · V0.1 · 평일 오전 8시 자동 업데이트</span>
+      <span class="footer-hint">키보드 <kbd>←</kbd> <kbd>→</kbd> 날짜 이동</span>
+    </div>
   </footer>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
