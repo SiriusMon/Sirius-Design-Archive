@@ -4,25 +4,25 @@
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
       "edition_number": 1,
-      "headline": "실제 6대 분야 디자인 RSS 수집 프리뷰",
-      "brand_name": "Braun (브라운) — 프리뷰 샘플",
+      "headline": "형태와 물성이 브랜드를 증명하는 방식",
+      "brand_name": "Braun (브라운)",
       "brand_archetype": "아이코닉 헤리티지",
-      "article_count": 7,
-      "is_sample": true
+      "article_count": 8,
+      "is_sample": false
     }
   ],
   "brands": [
     {
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
-      "brand_name": "Braun (브라운) — 프리뷰 샘플",
+      "brand_name": "Braun (브라운)",
       "archetype": "아이코닉 헤리티지",
-      "industry": "산업디자인 · CMF · 패키지",
-      "founded_origin": "1921년 · 독일 프랑크푸르트",
-      "iconic_signature": "불필요한 장식을 제거한 기능적 그리드, 무채색 바디 + 단일 포인트 컬러 버튼",
-      "cd_takeaway": "패키지 디자이너에서 전사 디자인 총괄(CD)로 확장할 때 바로 참고할 실무 인사이트가 담깁니다.",
+      "industry": "소비재 전자제품 · 산업디자인 · CMF 시스템",
+      "founded_origin": "1921년 · 독일 프랑크푸르트 (현 크론베르크)",
+      "iconic_signature": "기능적 필요에만 응답하는 매트 무채색 바디와 원색 포인트 컬러, 그리드 기반의 Akzidenz-Grotesk 타이포그래피 시스템",
+      "cd_takeaway": "패키지는 제품의 겉포장지가 아니라 제품의 CMF 규칙과 인터랙션 철학이 가장 먼저 표출되는 1차 인터페이스여야 합니다. 타이포그래피, 인쇄 지류의 촉감, 정보 위계, 하드웨어의 버튼 컬러까지 전사 디자인 룰을 일관되게 묶어내지 못하면 브랜드는 결국 개별 제품의 일회성 마케팅에 매몰됩니다. 또한 라이선싱이나 외주 확장 시 디렉터가 끝까지 사수해야 할 최소한의 조형·지류·타이포 가이드라인이 부재하면 헤리티지 자산은 순식간에 희석된다는 교훈을 남깁니다.",
       "image_url": "",
-      "is_sample": true
+      "is_sample": false
     }
   ],
   "tips": [
@@ -30,18 +30,17 @@
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
       "directing_tip": {
-        "title": "패키지 시안 리뷰 전 '진열 3초 룰' 점검하기",
-        "body": "API 연동 후 매일 아침 브랜딩·디자인 총괄 관점의 실무 팁이 제공됩니다.",
-        "action_item": "첫 실행 후 실제 팁을 확인해 보세요."
+        "title": "패키지 구조를 브랜드 비주얼 시스템의 모듈로 치환하기",
+        "body": "패키지 디자이너가 CD로 확장할 때 가장 강력한 무기는 입체 공간과 물성에 대한 직관입니다. 단품 패키지의 칼선과 접지 구조를 개별 그래픽에 가두지 말고, 매장 매대에서의 모듈 결합 방식과 디지털 키비주얼의 그리드 시스템으로 확장해 전사 가이드라인에 편입시키세요.",
+        "action_item": "오늘 기획 중인 지기 구조의 전개도 모듈 비율을 온오프라인 키비주얼 레이아웃 비율과 대조 검증할 것"
       },
       "ai_tip": {
-        "title": "패키지 지류·CMF 시뮬레이션에 AI 활용하기",
-        "tool_or_keyword": "AI 워크플로우",
-        "body": "API 연동 후 매일 아침 실무에 교차 적용할 AI 팁이 제공됩니다.",
-        "action_item": "첫 실행 후 실제 AI 팁을 확인해 보세요."
+        "title": "지류 평량(gsm)과 후가공 굴절률 제어를 위한 AI 목업 프롬프팅",
+        "body": "AI 이미지 생성 툴에서 패키지 질감을 시뮬레이션할 때 추상적인 형용사 대신 물리 스펙을 기입해야 불필요한 후보정을 줄일 수 있습니다. 'uncoated textured paper 350gsm, blind deboss with tactile fiber edges, soft directional raking light 45-degree'처럼 지류 특성과 음각 깊이, 광원 각도를 명확히 지정해 렌더링하세요.",
+        "action_item": "생성형 AI 프롬프트에 종이 종류(비도공지), 평량(gsm), 가공 방식(형압/박인쇄 깊이)을 고정 매개변수로 테스트해보기"
       },
-      "is_sample": true
+      "is_sample": false
     }
   ],
-  "updated_at_kst": "2026-12-29 10:34 KST"
+  "updated_at_kst": "2026-12-29 10:42 KST"
 }
