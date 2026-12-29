@@ -402,7 +402,7 @@ select {
 
 /* Main Feed */
 .main-feed {
-  max-width: 740px;
+  max-width: 680px;
   width: 100%;
 }
 
@@ -593,10 +593,10 @@ select {
 
 .study-chapter p {
   margin: 0;
-  max-width: 62ch;
   font-size: 15px;
   line-height: 1.85;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
   color: var(--seed-color-fg-neutral);
 }
 
@@ -670,10 +670,10 @@ select {
 
 .cd-takeaway-text {
   margin: 0;
-  max-width: 60ch;
   font-size: 14.5px;
   line-height: 1.82;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
   color: var(--seed-color-fg-neutral);
 }
 
