@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -291,52 +292,204 @@ def fetch_article_details(page_url: str) -> tuple[str, str, list[dict[str, str]]
         return "", "", []
 
 
-def fetch_wikipedia_image(wiki_title: str, fallback_query: str = "") -> str:
-    """Fetch a clean, high-res, non-hotlink-blocked image for a brand/iconic object via Wikipedia REST API."""
-    titles_to_try = []
-    if wiki_title:
-        titles_to_try.append(wiki_title.strip().replace(" ", "_"))
+WIKIMEDIA_USER_AGENT = "SiriusDesignArchive/1.0 (https://github.com/SiriusMon/Sirius-Design-Archive)"
 
-    # Also query Wikipedia search API if needed
-    if fallback_query:
+
+def search_wikimedia_commons_images(query: str, limit: int = 4) -> list[dict[str, str]]:
+    """Search Wikimedia Commons for high-resolution real photographs (bitmap only, no SVG logos)."""
+    if not query or not query.strip():
+        return []
+    try:
+        resp = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query",
+                "generator": "search",
+                "gsrsearch": f"{query.strip()} filetype:bitmap",
+                "gsrnamespace": 6,
+                "gsrlimit": limit,
+                "prop": "imageinfo",
+                "iiprop": "url|mime|size",
+                "iiurlwidth": 1200,
+                "format": "json",
+            },
+            headers={"User-Agent": WIKIMEDIA_USER_AGENT},
+            timeout=10,
+        )
+        if not resp.ok:
+            return []
+        pages = resp.json().get("query", {}).get("pages", {})
+        results: list[dict[str, str]] = []
+        for page in sorted(pages.values(), key=lambda x: x.get("index", 99)):
+            title = (page.get("title") or "").removeprefix("File:")
+            info_list = page.get("imageinfo") or []
+            if not info_list:
+                continue
+            info = info_list[0]
+            mime = (info.get("mime") or "").lower()
+            width = int(info.get("width") or 0)
+            height = int(info.get("height") or 0)
+            if mime not in SUPPORTED_VISION_MIMES:
+                continue
+            if width < 480 or height < 320:
+                continue
+            if any(tok in title.lower() for tok in ("logo", "wordmark", "icon", "flag", "map", "signature")):
+                continue
+            img_url = info.get("thumburl") or info.get("url") or ""
+            if img_url.startswith("https://"):
+                results.append({"url": img_url, "title": title})
+        return results
+    except Exception:
+        return []
+
+
+def fetch_brand_gallery_images(
+    brand_study: dict[str, Any],
+    grounding_refs: list[dict[str, str]],
+    api_key: str = "",
+    gemini_endpoint: str = "",
+) -> tuple[str, list[dict[str, str]]]:
+    """
+    Collect 1 hero image + up to 3 iconic gallery images for the Brand Study.
+    Combines Wikimedia Commons bitmap search, Wikipedia summary image, and grounding
+    reference og:images, then verifies & captions them with Gemini Vision when available.
+    """
+    brand_name = brand_study.get("brand_name", "")
+    queries: list[str] = []
+    for q in brand_study.get("visual_search_queries") or []:
+        if isinstance(q, str) and q.strip() and q.strip() not in queries:
+            queries.append(q.strip())
+    fallback_q = brand_study.get("wikipedia_search_query", "") or re.sub(r"\(.*?\)", "", brand_name).strip()
+    if fallback_q and fallback_q not in queries:
+        queries.append(fallback_q)
+
+    candidates: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+
+    def add_cand(url: str, hint: str) -> None:
+        if url and is_valid_image_url(url) and url not in seen_urls:
+            seen_urls.add(url)
+            candidates.append({"url": url, "hint": hint})
+
+    # 1. Wikimedia Commons searches (with polite pacing)
+    for idx, q in enumerate(queries[:4]):
+        if idx > 0:
+            time.sleep(0.55)
+        for hit in search_wikimedia_commons_images(q, limit=3):
+            add_cand(hit["url"], f"{q} — {hit['title']}")
+        if len(candidates) >= 8:
+            break
+
+    # 2. Wikipedia article summary image fallback
+    wiki_title = (brand_study.get("wikipedia_title") or "").strip().replace(" ", "_")
+    if wiki_title and len(candidates) < 6:
         try:
-            sresp = requests.get(
-                "https://en.wikipedia.org/w/api.php",
-                params={
-                    "action": "query",
-                    "list": "search",
-                    "srsearch": fallback_query,
-                    "srlimit": 3,
-                    "format": "json",
-                },
-                headers={"User-Agent": USER_AGENT},
+            resp = requests.get(
+                f"https://en.wikipedia.org/api/rest_v1/page/summary/{quote(wiki_title)}",
+                headers={"User-Agent": WIKIMEDIA_USER_AGENT},
                 timeout=8,
             )
-            if sresp.ok:
-                for hit in sresp.json().get("query", {}).get("search", []):
-                    t = hit.get("title", "").replace(" ", "_")
-                    if t and t not in titles_to_try:
-                        titles_to_try.append(t)
+            if resp.ok:
+                data = resp.json()
+                for field in ("originalimage", "thumbnail"):
+                    src = (data.get(field) or {}).get("source", "")
+                    if src and not src.lower().endswith(".svg"):
+                        add_cand(src, f"Wikipedia — {wiki_title}")
+                        break
         except Exception:
             pass
 
-    for title in titles_to_try[:4]:
-        try:
-            resp = requests.get(
-                f"https://en.wikipedia.org/api/rest_v1/page/summary/{quote(title)}",
-                headers={"User-Agent": USER_AGENT},
-                timeout=8,
-            )
-            if not resp.ok:
+    # 3. Grounding reference og:images (great for modern/Korean brands not on Wikimedia)
+    if len(candidates) < 5 and grounding_refs:
+        for ref in grounding_refs[:3]:
+            og_img, _, _ = fetch_article_details(ref.get("url", ""))
+            if og_img:
+                add_cand(og_img, ref.get("title", brand_name))
+
+    if not candidates:
+        return "", []
+
+    # 4. Vision verification & Korean captioning if Gemini API is available
+    if api_key and gemini_endpoint:
+        downloaded: dict[str, tuple[str, str]] = {}
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            fmap = {pool.submit(download_image_for_vision, c["url"]): c["url"] for c in candidates[:7]}
+            for fut in as_completed(fmap):
+                u = fmap[fut]
+                res = fut.result()
+                if res:
+                    downloaded[u] = res
+
+        parts: list[dict[str, Any]] = [
+            {
+                "text": (
+                    f"You are curating photos for a Korean design magazine Brand Study about '{brand_name}' "
+                    f"({brand_study.get('industry', '')}).\n"
+                    "Inspect the candidate images below and select:\n"
+                    "1. `hero`: The single best, sharpest, most iconic product/packaging/space photograph (code like 'A', 'B') "
+                    "or 'none' if none fit.\n"
+                    "2. `gallery`: Up to 3 distinct photographs showing iconic products, packaging, spaces, or design details "
+                    "of this brand (excluding logos, text banners, unrelated objects, or duplicate angles), each with a concise "
+                    "Korean caption (`caption_ko`, max 28 chars).\n"
+                    "Return ONLY pure JSON:\n"
+                    '{"hero": "A" or "none", "gallery": [{"code": "B", "caption_ko": "1956년 SK 4 포노슈퍼"}]}'
+                )
+            }
+        ]
+        code_map: dict[str, str] = {}
+        for idx, c in enumerate(candidates[:7]):
+            if c["url"] not in downloaded:
                 continue
-            data = resp.json()
-            for field in ("originalimage", "thumbnail"):
-                src = (data.get(field) or {}).get("source", "")
-                if src and src.startswith("https://") and not src.lower().endswith(".svg"):
-                    return src
-        except Exception:
-            continue
-    return ""
+            code = chr(65 + idx)
+            code_map[code] = c["url"]
+            mime, b64 = downloaded[c["url"]]
+            parts.append({"text": f"Candidate {code} (hint: {c['hint']}):"})
+            parts.append({"inline_data": {"mime_type": mime, "data": b64}})
+
+        if code_map:
+            try:
+                print(f"[INFO] Running Gemini Vision selection for {brand_name} ({len(code_map)} candidate photos)...")
+                resp = requests.post(
+                    gemini_endpoint,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                    json={
+                        "contents": [{"parts": parts}],
+                        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
+                    },
+                    timeout=60,
+                )
+                if resp.ok:
+                    vparts = resp.json()["candidates"][0]["content"]["parts"]
+                    chunks = [p.get("text", "") for p in vparts if not p.get("thought") and p.get("text")]
+                    parsed = extract_json_object("".join(chunks) or vparts[-1].get("text", ""))
+                    hero_code = str(parsed.get("hero", "")).strip()
+                    hero_url = code_map.get(hero_code, "")
+                    gallery_out: list[dict[str, str]] = []
+                    used = {hero_url} if hero_url else set()
+                    for g in parsed.get("gallery") or []:
+                        gc = str(g.get("code", "")).strip()
+                        gu = code_map.get(gc, "")
+                        cap = str(g.get("caption_ko", "")).strip()
+                        if gu and gu not in used:
+                            used.add(gu)
+                            gallery_out.append({"url": gu, "caption_ko": cap})
+                        if len(gallery_out) >= 3:
+                            break
+                    if hero_url or gallery_out:
+                        if not hero_url and gallery_out:
+                            hero_url = gallery_out.pop(0)["url"]
+                        print(f"[IMG-VISION] Selected 1 hero + {len(gallery_out)} gallery photo(s) for {brand_name}")
+                        return hero_url, gallery_out
+            except Exception as exc:
+                print(f"[WARN] Brand gallery Vision check skipped: {exc}", file=sys.stderr)
+
+    # Fallback without Vision
+    hero_url = candidates[0]["url"]
+    gallery = [
+        {"url": c["url"], "caption_ko": c["hint"].split("—")[0].strip()}
+        for c in candidates[1:4]
+    ]
+    return hero_url, gallery
 
 
 def enrich_candidates(candidates: list[dict[str, Any]], max_fetch: int = 24) -> None:
@@ -850,8 +1003,10 @@ def build_brand_study_prompt(
    - 후대에 남을 아이코닉한 제품·패키지·공간·시각 언어(타이포, 컬러, 소재, 구조)
    - **현재 이 브랜드가 어떻게 되어가고 있는지** (또는 **잘 나갔지만 왜 흔들렸거나 망했는지** — 2025~2026년 최신 현황까지 반영!)
    - 패키지 디자이너 → 브랜딩·디자인 총괄(CD) 관점에서 내 일과 브랜드에 어떻게 적용할 수 있는지
-3. AI 상투어 없이, 담백하고 날카로운 아카이브 리포트 문체로 작성하세요.
-4. `wikipedia_title`에는 해당 브랜드(또는 핵심 아이코닉 제품)의 정확한 영문 Wikipedia 문서 제목(예: `Braun_(company)`, `Aesop_(brand)`, `A24`, `Tropicana_Products`)을 적어 주세요.
+3. **가독성 & 문체 규칙 (중요!)**:
+   - AI 상투어 없이, 담백하고 날카로운 아카이브 리포트 문체로 작성하세요.
+   - 긴 덩어리 문단(벽돌 텍스트)을 절대 만들지 마세요! `history_and_story`, `design_dna`, `current_status_or_lesson`, `cd_takeaway` 모두 **1~2문장마다 반드시 `\n\n`으로 문단을 나누어** 한눈에 쭉 읽히게 작성하세요.
+4. `visual_search_queries`에는 Wikimedia Commons에서 해당 브랜드의 **실제 대표 제품·패키지·매장 사진**을 잘 찾을 수 있는 짧고 구체적인 영문 검색어 3개(각 2~3단어, 로고 제외 — 예: `["Braun SK4", "Braun T3", "Braun ET66"]`, `["Aesop store", "Aesop bottle", "Aesop interior"]`)를 반드시 넣어 주세요.
 5. 반드시 아래 스키마의 순수 JSON 객체 하나만 출력하세요 (다른 설명 텍스트 금지).
 
 {{
@@ -859,19 +1014,20 @@ def build_brand_study_prompt(
   "archetype": "{archetype_name}",
   "industry": "분야 (예: 코스메틱 · 패키지 · 공간)",
   "founded_origin": "설립 연도 및 국가 (예: 1987년 · 호주 멜버른)",
-  "key_figure": "창립자 또는 핵심 디렉터/디자이너",
+  "key_figure": "창립자 또는 핵심 디렉터/디자이너 (핵심 2명 이내로 간결하게)",
   "iconic_signature": "이 브랜드를 상징하는 디자인·패키지·시각 아이콘 한 줄",
-  "history_and_story": "브랜드의 탄생 배경, 정체성이 확립된 결정적 전환점, 전성기 스토리 (3~4문장)",
-  "design_dna": "패키지·물성·타이포·컬러·공간 등 디자인적으로 탁월한 점(또는 치명적 실수)을 구체적으로 분석 (3~4문장)",
-  "current_status_or_lesson": "2025~2026년 기준 현재 어떻게 되어가고 있는지, 혹은 왜 몰락·정체했는지 냉철한 분석 (2~3문장)",
-  "cd_takeaway": "패키지·브랜딩 총괄(CD) 관점에서 우리 브랜드/실무에 바로 번역해 적용할 핵심 인사이트 (2~3문장)",
+  "history_and_story": "브랜드의 탄생 배경과 결정적 전환점 (1~2문장씩 \\n\\n으로 2문단 구성)",
+  "design_dna": "패키지·물성·타이포·컬러·공간 등 디자인 DNA 분석 (1~2문장씩 \\n\\n으로 2문단 구성)",
+  "current_status_or_lesson": "2025~2026년 기준 현재 근황 또는 몰락/정체 원인 분석 (1~2문장씩 \\n\\n으로 2문단 구성)",
+  "cd_takeaway": "패키지·브랜딩 총괄(CD) 관점에서 우리 브랜드/실무에 바로 적용할 핵심 인사이트 (1~2문장씩 \\n\\n으로 2문단 구성)",
   "iconic_works": [
     "대표 아이코닉 제품/패키지/프로젝트 1 (간단 설명 포함)",
     "대표 아이코닉 제품/패키지/프로젝트 2 (간단 설명 포함)",
     "대표 아이코닉 제품/패키지/프로젝트 3 (간단 설명 포함)"
   ],
+  "visual_search_queries": ["대표 제품/패키지 영문 검색어 1", "대표 제품/공간 영문 검색어 2", "대표 아이콘 영문 검색어 3"],
   "wikipedia_title": "영문 Wikipedia 문서 제목 (예: Braun_(company))",
-  "wikipedia_search_query": "영문 Wikipedia 검색어 (예: Braun Dieter Rams industrial design)"
+  "wikipedia_search_query": "영문 Wikipedia 검색어 (예: Braun Dieter Rams)"
 }}
 """
 
@@ -1090,13 +1246,14 @@ def main() -> int:
         )
         brand_study["archetype"] = brand_study.get("archetype") or archetype_name
         brand_study["reference_urls"] = grounding_refs
-        wiki_img = fetch_wikipedia_image(
-            brand_study.get("wikipedia_title", ""),
-            brand_study.get("wikipedia_search_query", brand_study.get("brand_name", "")),
+        hero_img, gallery_imgs = fetch_brand_gallery_images(
+            brand_study,
+            grounding_refs,
+            api_key=api_key,
+            gemini_endpoint=gemini_endpoint,
         )
-        brand_study["image_url"] = wiki_img
-        if wiki_img:
-            print(f"[INFO] Fetched Wikipedia brand image for {brand_study['brand_name']}")
+        brand_study["image_url"] = hero_img
+        brand_study["gallery_images"] = gallery_imgs
 
         # Call 3: Vision-verify article photos
         verify_article_images_with_vision(

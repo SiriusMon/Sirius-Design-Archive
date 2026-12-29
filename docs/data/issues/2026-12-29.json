@@ -27,7 +27,27 @@
     "wikipedia_title": "Braun_(company)",
     "wikipedia_search_query": "Braun Dieter Rams industrial design",
     "reference_urls": [],
-    "image_url": ""
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/1956_Braun_Phonosuper_SK4_Schneewittchensarg.JPG/1280px-1956_Braun_Phonosuper_SK4_Schneewittchensarg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "visual_search_queries": [
+      "Braun SK4",
+      "Braun ET66",
+      "Braun T3",
+      "Braun Dieter Rams"
+    ],
+    "gallery_images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/1987_Braun_calculator_ET66_by_Dieter_Rams_%2813964223413%29.jpg/1280px-1987_Braun_calculator_ET66_by_Dieter_Rams_%2813964223413%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption_ko": "1987 Braun ET66 계산기 — 무채색 바디와 기능별 포인트 컬러"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Braun_Radio_mit_Plattenspieler_Pinakothek_der_Moderne_%28Foto_Hilarmont%29.jpg/1280px-Braun_Radio_mit_Plattenspieler_Pinakothek_der_Moderne_%28Foto_Hilarmont%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption_ko": "피나코테크 데어 모데르네 전시 — Braun SK 4 실물 프로포션"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Braun-SK4_%28Schriftanalyse%29.png/1280px-Braun-SK4_%28Schriftanalyse%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption_ko": "Braun SK 4 — Akzidenz-Grotesk 타이포·그리드 배치 분석"
+      }
+    ]
   },
   "daily_tips": {
     "directing_tip": {

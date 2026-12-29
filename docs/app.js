@@ -77,6 +77,35 @@
     return `${parts[0]}년 ${Number(parts[1])}월 ${Number(parts[2])}일 ${dayKo || ""}`.trim();
   }
 
+  function renderReadableParagraphs(text, className = "") {
+    const raw = String(text ?? "").trim();
+    if (!raw) return "";
+    const cls = className ? ` class="${className}"` : "";
+
+    // 1. Respect explicit paragraph breaks if present
+    let blocks = raw
+      .split(/\n{2,}/)
+      .map((b) => b.trim())
+      .filter(Boolean);
+
+    // 2. Auto-split any dense single block (> 120 chars) cleanly every 2 Korean sentences
+    if (blocks.length === 1 && blocks[0].length > 120) {
+      const sentences = blocks[0]
+        .split(/(?<=[.!?])\s+(?=[가-힣A-Za-z0-9'"(])/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (sentences.length >= 3) {
+        const grouped = [];
+        for (let i = 0; i < sentences.length; i += 2) {
+          grouped.push(sentences.slice(i, i + 2).join(" "));
+        }
+        blocks = grouped;
+      }
+    }
+
+    return blocks.map((b) => `<p${cls}>${escapeHtml(b)}</p>`).join("");
+  }
+
   function renderImage(imageUrl, alt) {
     const clean = safeUrl(imageUrl);
     if (!clean) return FALLBACK_HTML;
@@ -312,6 +341,24 @@
       : `<div class="state-box">선택한 카테고리에 해당하는 기사가 없습니다.</div>`;
 
     const hasBrandPhoto = !!safeUrl(brand.image_url);
+    const galleryImages = (brand.gallery_images || []).filter((g) => g && safeUrl(g.url));
+    const galleryHtml = galleryImages.length
+      ? `
+        <div class="brand-gallery count-${Math.min(galleryImages.length, 3)}">
+          ${galleryImages
+            .slice(0, 3)
+            .map(
+              (g) => `
+                <figure class="gallery-card">
+                  <div class="gallery-photo">${renderImage(g.url, g.caption_ko || brand.brand_name)}</div>
+                  ${g.caption_ko ? `<figcaption class="gallery-caption">${escapeHtml(g.caption_ko)}</figcaption>` : ""}
+                </figure>
+              `
+            )
+            .join("")}
+        </div>
+      `
+      : "";
 
     els.issueContainer.innerHTML = `
       ${sampleNotice}
@@ -364,17 +411,18 @@
         <div class="study-chapters">
           ${
             brand.history_and_story
-              ? `<div class="study-chapter"><h4>역사와 결정적 전환점</h4><p>${escapeHtml(brand.history_and_story)}</p></div>`
+              ? `<div class="study-chapter"><h4>역사와 결정적 전환점</h4>${renderReadableParagraphs(brand.history_and_story)}</div>`
               : ""
           }
           ${
             brand.design_dna
-              ? `<div class="study-chapter"><h4>디자인 DNA &amp; 아이콘</h4><p>${escapeHtml(brand.design_dna)}</p></div>`
+              ? `<div class="study-chapter"><h4>디자인 DNA &amp; 아이콘</h4>${renderReadableParagraphs(brand.design_dna)}</div>`
               : ""
           }
+          ${galleryHtml}
           ${
             brand.current_status_or_lesson
-              ? `<div class="study-chapter"><h4>현재 근황 &amp; 핵심 교훈</h4><p>${escapeHtml(brand.current_status_or_lesson)}</p></div>`
+              ? `<div class="study-chapter"><h4>현재 근황 &amp; 핵심 교훈</h4>${renderReadableParagraphs(brand.current_status_or_lesson)}</div>`
               : ""
           }
         </div>
@@ -384,7 +432,7 @@
             ? `
           <div class="cd-takeaway-box">
             <div class="cd-takeaway-label">패키지 · 브랜딩 총괄(CD) 적용 포인트</div>
-            <p class="cd-takeaway-text">${escapeHtml(brand.cd_takeaway)}</p>
+            ${renderReadableParagraphs(brand.cd_takeaway, "cd-takeaway-text")}
           </div>
         `
             : ""
