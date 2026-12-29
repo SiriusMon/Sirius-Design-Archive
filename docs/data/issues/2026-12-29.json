@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-29",
+  "day_of_week_ko": "화요일",
+  "edition_number": 1,
+  "generated_at_kst": "2026-12-29 10:34 KST",
+  "fetched_sources_count": 14,
+  "candidate_articles_count": 48,
+  "is_sample": true,
+  "headline": "실제 6대 분야 디자인 RSS 수집 프리뷰",
+  "editorial_note": "Gemini API 키 등록 후 첫 실행을 완료하면 실시간 브랜드 스터디와 6대 분야 감도 브리핑으로 자동 발행됩니다.",
+  "brand_study": {
+    "brand_name": "Braun (브라운) — 프리뷰 샘플",
+    "archetype": "아이코닉 헤리티지",
+    "industry": "산업디자인 · CMF · 패키지",
+    "founded_origin": "1921년 · 독일 프랑크푸르트",
+    "key_figure": "막스 브라운 / 디터 람스 (Dieter Rams)",
+    "iconic_signature": "불필요한 장식을 제거한 기능적 그리드, 무채색 바디 + 단일 포인트 컬러 버튼",
+    "history_and_story": "이 섹션은 Gemini API 연동 후 매일 실시간 웹 검색을 통해 새로운 브랜드의 역사·아이콘·현재 근황(또는 실패 원인)을 깊게 조사해 자동 작성됩니다.",
+    "design_dna": "실제 실행 시 패키지·물성·타이포·컬러·공간 관점의 디자인 DNA가 구체적으로 분석됩니다.",
+    "current_status_or_lesson": "신세대 브랜드의 현재 성적표나 과거 거대 브랜드의 몰락 원인까지 5가지 유형으로 매일 순환합니다.",
+    "cd_takeaway": "패키지 디자이너에서 전사 디자인 총괄(CD)로 확장할 때 바로 참고할 실무 인사이트가 담깁니다.",
+    "iconic_works": [
+      "SK 4 포노슈퍼 (1956) — '백설공주의 관'이라 불린 아크릴 투명 덮개",
+      "T3 포켓 라디오 (1958) — 훗날 아이팟에 영감을 준 미니멀 인터페이스"
+    ],
+    "image_url": "",
+    "reference_urls": []
+  },
+  "daily_tips": {
+    "directing_tip": {
+      "title": "패키지 시안 리뷰 전 '진열 3초 룰' 점검하기",
+      "body": "API 연동 후 매일 아침 브랜딩·디자인 총괄 관점의 실무 팁이 제공됩니다.",
+      "action_item": "첫 실행 후 실제 팁을 확인해 보세요."
+    },
+    "ai_tip": {
+      "title": "패키지 지류·CMF 시뮬레이션에 AI 활용하기",
+      "tool_or_keyword": "AI 워크플로우",
+      "body": "API 연동 후 매일 아침 실무에 교차 적용할 AI 팁이 제공됩니다.",
+      "action_item": "첫 실행 후 실제 AI 팁을 확인해 보세요."
+    }
+  },
+  "articles": [
+    {
+      "title": "클로드 코드로 야간 공장을 돌리고 배운 3가지",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "자는 동안 일하는 공장을 지었습니다. 깃허브 이슈를 할 일 큐로 삼아 밤마다 클로드(Claude)에 티켓 하나씩을 맡기고, 아침엔 결과만 보고 판단하면 된다고 봤는데요. 실제로 돌린 건 단 한 번, 토스 미니앱 5개를 조사시킨 그 밤뿐이었고 2주 뒤 공장은 멈췄습니다. 멈춘 이유를 하나씩 따라가다 보니 \"AI에게 일을 자율로 맡기려면 무엇이 있어야 하나\"에 대한 답이 나왔고요. 첫 가동한 밤의 기록과 거기서 얻은 교훈 세 가지, 공장을 다시 켤 조건까지 정리했습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4130"
+    },
+    {
+      "title": "설치 수 1위 스킬도, '안전' 판정을 받은 스킬도 악성 코드였다",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "설치 수 1위 스킬도, 보안 검사에서 '안전' 판정을 받은 스킬도 악성 코드였다면 AI 에이전트 스킬은 무엇을 보고 골라야 할까요? skills.sh에 올라온 악성 스킬 약 1만 개가 왜 걸러지지 않았는지, 사람이 승인해도 AI의 실수를 놓친다는 문제를 카카오페이 QA팀이 어떤 검증 구조로 풀었는지, 글을 쓸 곳에서 말하면 다듬어서 바로 입력해 주는 클로드 '빠른 쓰기'까지. 이번 주 프로덕트 메이커가 눈여겨볼 세 가지를 정리했습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4129"
+    },
+    {
+      "title": "한국 출시 전부터 써본 Muse, 맡긴 일과 못 맡긴 일",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "챗봇은 물어보면 답하고 끝나지만, 에이전트는 시켜둔 일을 계속합니다. 한국 출시 전부터 2개월간 Muse를 매일 써본 개발자가, 아침 브리핑과 메일 감시부터 인스타그램 좋아요 7,248개를 분류한 대량 정리 작업까지 맡겨본 기록이죠. 근거 없는 단정과 과한 장식처럼 규칙으로 바로잡아야 했던 아쉬운 장면도 가감 없이 담겨 있습니다. 개발자로서 코딩 에이전트에는 코드를 맡기지만 생활 에이전트에는 확인을 맡긴다는 구분, 그리고 이 도구의 본질은 자동화가 아니라 위임이라는 결론까지 함께 짚었습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4128"
+    },
+    {
+      "title": "이케아는 AI 시대 오프라인 UX를 어떻게 실험할까?",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "이케아 코리아가 연 엑스플로어 스튜디오는 완성품을 선보이는 쇼룸이 아니라, 매장과 온라인몰처럼 실제 구매가 일어나는 현장에서 아이디어를 실험하고 검증하는 공간입니다. 들여다보면 아이디오(IDEO)의 인간 중심 디자인(HCD) 프레임워크, 즉 탐색·개발·도입 세 단계를 교과서적으로 실천하고 있다는 걸 알 수 있는데요. 이케아 푸드 계산대 자동화와 주방 운영 실험, 바르셀로나의 AI 반품 가이드, 코펜하겐의 매장 음악 실험까지, 섣부른 기술 도입이 오히려 UX를 해칠 수 있다는 판단 아래 사람과 기술의 역할을 다시 나누는 과정을 정리했습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4127"
+    },
+    {
+      "title": "FDE 해커톤 대상 수상자가 구현보다 먼저 한 일",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "지난 12월 12일에 열린 FDE 해커톤 '포워드톤'에서는 참가자들이 실제 기업 다섯 곳의 AX 과제를 받아, 기업 담당자에게 직접 묻고 답을 들으며 해법을 찾았습니다. 이 자리에서 대상을 받은 정정훈 님은 무언가를 만드는 데 시간을 쓰기보다, 기업 담당자와 다른 참가자들의 이야기를 듣는 데 집중했다고 하는데요. 그러면서 기업이 이미 같은 방향을 고민해 왔다는 걸 알게 됐고, 새로 구축하는 대신 외부 SaaS를 도입해 작게 시작하자고 제안했습니다. 그가 현장에서 어떤 판단을 내렸는지, 그리고 기업의 AX를 돕는 일을 어떻게 바라보는지 인터뷰를 통해 들어 봤습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4125"
+    },
+    {
+      "title": "AI 에이전트 10개를 MCP 공용 기억으로 묶은 관제 구축기",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "AI 코딩 에이전트를 여러 개 함께 돌리다 보면, 일은 AI가 하는데 정작 지치는 쪽은 사람이라는 느낌이 듭니다. 하루 100개쯤 되는 판단 요청에 답하다가 나중에는 읽지도 않고 yes나 okay만 치게 됐다면, 구조부터 손봐야 할 신호겠죠. 그래서 프로젝트별·전문 영역별 에이전트 10개를 총괄 매니저 중심으로 묶고, 모든 AI가 함께 쓰는 기억 저장소 애트리멤(AtriMem)을 MCP로 연결했습니다. 그 결과 하루 판단은 40~50개에서 20~30개로 줄었고, 머지와 운영 반영까지 맡긴 이틀 동안 PR 100여 건이 처리됐습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4124"
+    },
+    {
+      "title": "공공 SI 표준정의서, 이제는 클로드 코드에게 줍니다",
+      "studio_or_creator": "요즘IT (디자인·AI)",
+      "category": "AI·워크플로우",
+      "region": "국내",
+      "key_lens": "AI·워크플로우",
+      "summary_ko": "AI로 화면을 설계하다 보면, 한 장씩 볼 때는 그럴듯하던 화면이 이어 놓았을 때 서로 맞지 않는 경우가 생깁니다. 낯설지 않은 문제였습니다. 공공 SI 사업에서 개발자 수십 명이 각자 화면을 설계할 때 생기던 문제와 같았기 때문입니다. 그때 쓰던 '표준정의서'를, 이번에는 화면 기준을 정리한 마크다운(.md) 파일로 만들어 클로드 코드에 먼저 건넸습니다. 기준 문서를 먼저 읽게 한 뒤로는 핵심 기획 의도만 전달해도 결이 맞는 결과물이 나왔고, 수정 요청과 토큰 사용량도 함께 줄었습니다.",
+      "takeaway_one_line": "요즘IT (디자인·AI) (최근)",
+      "image_url": "",
+      "source_name": "요즘IT (디자인·AI)",
+      "source_url": "https://yozm.wishket.com/magazine/detail/4123"
+    }
+  ]
+}

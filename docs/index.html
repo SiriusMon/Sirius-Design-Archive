@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko" data-seed-color-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Sirius Design Archive — 시리우스디자인아카이브</title>
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="app-bar-left">
+        <a href="#latest" class="brand-logo" id="brandHomeLink">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Sirius Design Archive</span>
+        </a>
+        <nav class="seed-tabs" aria-label="메인 탭">
+          <button type="button" class="seed-tab active" data-view="issue">브리핑</button>
+          <button type="button" class="seed-tab" data-view="brands">
+            브랜드 스터디 <span class="tab-num" id="brandsCountBadge">0</span>
+          </button>
+          <button type="button" class="seed-tab" data-view="tips">
+            실무·AI 팁 <span class="tab-num" id="tipsCountBadge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="app-bar-right">
+        <span class="pref-caption">시리우스디자인아카이브</span>
+        <button type="button" class="icon-btn" id="themeToggle" title="라이트/다크 모드" aria-label="테마 전환">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <!-- Left Flat Date Rail -->
+    <aside class="date-rail" id="archiveSidebar" aria-label="날짜별 아카이브">
+      <div class="rail-header">
+        <span class="rail-title">날짜별 아카이브</span>
+        <span class="rail-count" id="issueCountLabel">0</span>
+      </div>
+      <div class="rail-search">
+        <input
+          type="search"
+          id="archiveSearchInput"
+          placeholder="날짜, 브랜드, 키워드 검색"
+          aria-label="아카이브 검색"
+        />
+      </div>
+      <ul class="date-list" id="archiveList">
+        <li class="rail-empty">불러오는 중...</li>
+      </ul>
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="main-feed" id="mainContent">
+      <!-- Daily Issue View -->
+      <section id="issueView" class="view-section">
+        <div class="mobile-date-bar">
+          <button type="button" class="chip-btn" id="prevIssueBtn" disabled>이전</button>
+          <select id="mobileDateSelect" aria-label="날짜 선택"></select>
+          <button type="button" class="chip-btn" id="nextIssueBtn" disabled>다음</button>
+        </div>
+        <div id="issueContainer">
+          <div class="state-box">오늘의 시리우스디자인아카이브를 불러오고 있습니다...</div>
+        </div>
+      </section>
+
+      <!-- All Brand Studies Archive -->
+      <section id="brandsView" class="view-section hidden">
+        <header class="view-header">
+          <h1 class="page-title">역대 브랜드 스터디</h1>
+          <p class="page-desc">아이코닉 헤리티지부터 신세대 열풍의 현재, 흥망성쇠 해부까지 브랜드 아카이브가 쌓입니다.</p>
+        </header>
+        <div class="picks-controls">
+          <input
+            type="search"
+            id="brandsSearchInput"
+            class="seed-search"
+            placeholder="브랜드명, 분야, 키워드 검색"
+            aria-label="브랜드 스터디 검색"
+          />
+          <div class="chip-group" id="brandsFilterPills">
+            <button type="button" class="filter-chip active" data-filter="ALL">전체</button>
+            <button type="button" class="filter-chip" data-filter="아이코닉 헤리티지">아이코닉 헤리티지</button>
+            <button type="button" class="filter-chip" data-filter="패키지·감도">패키지·감도</button>
+            <button type="button" class="filter-chip" data-filter="신세대 열풍 & 현재">신세대 열풍 &amp; 현재</button>
+            <button type="button" class="filter-chip" data-filter="흥망성쇠 해부">흥망성쇠 해부</button>
+            <button type="button" class="filter-chip" data-filter="크로스오버 영감">크로스오버 영감</button>
+          </div>
+        </div>
+        <div id="brandsGrid" class="picks-grid"></div>
+      </section>
+
+      <!-- All Directing & AI Tips Archive -->
+      <section id="tipsView" class="view-section hidden">
+        <header class="view-header">
+          <h1 class="page-title">실무 디렉팅 &amp; AI 팁 아카이브</h1>
+          <p class="page-desc">패키지·브랜딩 총괄 실무와 AI 워크플로우에 바로 꺼내 쓸 수 있는 인사이트 모음입니다.</p>
+        </header>
+        <div class="picks-controls">
+          <input
+            type="search"
+            id="tipsSearchInput"
+            class="seed-search"
+            placeholder="팁 내용, 툴, 키워드 검색"
+            aria-label="팁 검색"
+          />
+          <div class="chip-group" id="tipsFilterPills">
+            <button type="button" class="filter-chip active" data-tfilter="ALL">전체</button>
+            <button type="button" class="filter-chip" data-tfilter="DIRECTING">디렉팅·브랜딩 팁</button>
+            <button type="button" class="filter-chip" data-tfilter="AI">AI × 디자인 팁</button>
+          </div>
+        </div>
+        <div id="tipsList" class="tips-archive-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Sirius Design Archive · 평일 오전 8시 자동 업데이트</span>
+    <span class="footer-hint">키보드 <kbd>←</kbd> <kbd>→</kbd> 날짜 이동</span>
+  </footer>
+
+  <script src="./app.js?v=2"></script>
+</body>
+</html>

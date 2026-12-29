@@ -1,0 +1,107 @@
+[
+  {
+    "name": "The Dieline",
+    "url": "https://thedieline.com/feed/",
+    "category": "패키지·물성",
+    "region": "global",
+    "description": "글로벌 패키지 구조·지류·브랜드 아이덴티티 대표 매체"
+  },
+  {
+    "name": "Packaging of the World",
+    "url": "https://packagingoftheworld.com/feed",
+    "category": "패키지·물성",
+    "region": "global",
+    "description": "전 세계 패키지 구조·후가공·그래픽 레퍼런스"
+  },
+  {
+    "name": "BP&O",
+    "url": "https://bpando.org/feed/",
+    "category": "브랜딩·전략",
+    "region": "global",
+    "description": "브랜딩·패키지·타이포그래피 심층 비평 (CD 필독)"
+  },
+  {
+    "name": "Creative Boom",
+    "url": "https://www.creativeboom.com/feed/",
+    "category": "브랜딩·전략",
+    "region": "global",
+    "description": "리브랜딩, 에이전시 프로젝트, 디자인 리더십"
+  },
+  {
+    "name": "Dezeen",
+    "url": "https://www.dezeen.com/feed/",
+    "category": "공간·로컬·전시",
+    "region": "global",
+    "description": "건축, 플래그십 스토어, 로컬 공간 리뉴얼, 전시"
+  },
+  {
+    "name": "Designboom",
+    "url": "https://www.designboom.com/feed/",
+    "category": "공간·로컬·전시",
+    "region": "global",
+    "description": "공간, 설치미술, 브랜드 협업 프로젝트"
+  },
+  {
+    "name": "Google News KR (브랜딩·공간·패키지)",
+    "url": "https://news.google.com/rss/search?q=%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9+OR+%ED%8C%A8%ED%82%A4%EC%A7%80+%EB%94%94%EC%9E%90%EC%9D%B8+OR+%EA%B3%B5%EA%B0%84+%EB%A6%AC%EB%89%B4%EC%96%BC+%EB%94%94%EC%9E%90%EC%9D%B8+OR+%EC%A0%84%EC%8B%9C+%EB%94%94%EC%9E%90%EC%9D%B8&hl=ko&gl=KR&ceid=KR:ko",
+    "category": "공간·로컬·전시",
+    "region": "kr",
+    "description": "국내 전통시장·로컬 공간 리뉴얼, 리브랜딩, 전시·패키지 소식"
+  },
+  {
+    "name": "Colossal",
+    "url": "https://www.thisiscolossal.com/feed/",
+    "category": "컬러·아트·엔터",
+    "region": "global",
+    "description": "컬러 팔레트, 공예, 물성, 현대 시각 예술"
+  },
+  {
+    "name": "Design Milk",
+    "url": "https://design-milk.com/feed/",
+    "category": "컬러·아트·엔터",
+    "region": "global",
+    "description": "비주얼 아트, 컬러, 라이프스타일 크로스오버 감도"
+  },
+  {
+    "name": "Motionographer",
+    "url": "https://motionographer.com/feed/",
+    "category": "컬러·아트·엔터",
+    "region": "global",
+    "description": "모션 그래픽, 영화·게임 타이틀, 비주얼 디렉션"
+  },
+  {
+    "name": "Wallpaper*",
+    "url": "https://www.wallpaper.com/feeds/all",
+    "category": "제품·CMF",
+    "region": "global",
+    "description": "제품·소재(CMF)·건축·럭셔리 패키지·아트 전반의 하이엔드 감도"
+  },
+  {
+    "name": "Yanko Design",
+    "url": "https://www.yankodesign.com/feed/",
+    "category": "제품·CMF",
+    "region": "global",
+    "description": "제품·패키지 콘셉트와 소재 탐구"
+  },
+  {
+    "name": "Creative Bloq",
+    "url": "https://www.creativebloq.com/feeds/all",
+    "category": "AI·워크플로우",
+    "region": "global",
+    "description": "게임 아트, 컬러, 그래픽, AI 디자인 툴 & 크리에이티브 워크플로우"
+  },
+  {
+    "name": "요즘IT (디자인·AI)",
+    "url": "https://yozm.wishket.com/magazine/feed/",
+    "category": "AI·워크플로우",
+    "region": "kr",
+    "description": "국내 실무 디자인, 브랜딩, AI 활용 아티클"
+  },
+  {
+    "name": "당근 팀 블로그",
+    "url": "https://medium.com/feed/daangn",
+    "category": "AI·워크플로우",
+    "region": "kr",
+    "description": "국내 프로덕트·브랜드·디자인 시스템 실무 인사이트"
+  }
+]

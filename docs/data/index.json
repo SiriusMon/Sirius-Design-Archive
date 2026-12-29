@@ -1,0 +1,47 @@
+{
+  "issues": [
+    {
+      "date": "2026-12-29",
+      "day_of_week_ko": "화요일",
+      "edition_number": 1,
+      "headline": "실제 6대 분야 디자인 RSS 수집 프리뷰",
+      "brand_name": "Braun (브라운) — 프리뷰 샘플",
+      "brand_archetype": "아이코닉 헤리티지",
+      "article_count": 7,
+      "is_sample": true
+    }
+  ],
+  "brands": [
+    {
+      "date": "2026-12-29",
+      "day_of_week_ko": "화요일",
+      "brand_name": "Braun (브라운) — 프리뷰 샘플",
+      "archetype": "아이코닉 헤리티지",
+      "industry": "산업디자인 · CMF · 패키지",
+      "founded_origin": "1921년 · 독일 프랑크푸르트",
+      "iconic_signature": "불필요한 장식을 제거한 기능적 그리드, 무채색 바디 + 단일 포인트 컬러 버튼",
+      "cd_takeaway": "패키지 디자이너에서 전사 디자인 총괄(CD)로 확장할 때 바로 참고할 실무 인사이트가 담깁니다.",
+      "image_url": "",
+      "is_sample": true
+    }
+  ],
+  "tips": [
+    {
+      "date": "2026-12-29",
+      "day_of_week_ko": "화요일",
+      "directing_tip": {
+        "title": "패키지 시안 리뷰 전 '진열 3초 룰' 점검하기",
+        "body": "API 연동 후 매일 아침 브랜딩·디자인 총괄 관점의 실무 팁이 제공됩니다.",
+        "action_item": "첫 실행 후 실제 팁을 확인해 보세요."
+      },
+      "ai_tip": {
+        "title": "패키지 지류·CMF 시뮬레이션에 AI 활용하기",
+        "tool_or_keyword": "AI 워크플로우",
+        "body": "API 연동 후 매일 아침 실무에 교차 적용할 AI 팁이 제공됩니다.",
+        "action_item": "첫 실행 후 실제 AI 팁을 확인해 보세요."
+      },
+      "is_sample": true
+    }
+  ],
+  "updated_at_kst": "2026-12-29 10:34 KST"
+}
