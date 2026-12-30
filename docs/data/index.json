@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-30",
+      "day_of_week_ko": "수요일",
+      "edition_number": 2,
+      "headline": "물성의 마모와 규격화된 시스템의 교차점",
+      "brand_name": "Officine Universelle Buly (오피신 유니버셀 불리)",
+      "brand_archetype": "패키지·감도",
+      "article_count": 7,
+      "is_sample": false
+    },
+    {
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
       "edition_number": 1,
@@ -12,6 +22,18 @@
     }
   ],
   "brands": [
+    {
+      "date": "2026-12-30",
+      "day_of_week_ko": "수요일",
+      "brand_name": "Officine Universelle Buly (오피신 유니버셀 불리)",
+      "archetype": "패키지·감도",
+      "industry": "뷰티 · 향수 · 패키지 & 공간 리테일",
+      "founded_origin": "1803년 설립(2014년 현대적 부활) · 프랑스 파리",
+      "iconic_signature": "19세기 아포테케리의 물성을 현대에 복각한 육중한 세라믹 보틀과 맞춤형 캘리그래피 라벨링",
+      "cd_takeaway": "패키지 디자이너는 단순히 용기의 형태와 그래픽을 그리는 작업자가 아니라, 소비자의 손끝에 닿는 소재의 '무게(Gram)'와 박스를 뜯는 '행위의 호흡과 속도'까지 총체적으로 설계하는 물리적 경험 연출자여야 합니다.\n\n브랜딩 총괄(CD)로 도약하기 위해서는 단품 패키지의 심미성에 머물지 않고, 매장 진열대의 재질·카운터의 동선·직원의 필체로 이어지는 오프라인 터치포인트 전반에 결점 없는 감도 시스템을 구축하는 집요함을 갖춰야 합니다.",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Officine_Universelle_Buly_1803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "is_sample": false
+    },
     {
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
@@ -26,6 +48,21 @@
     }
   ],
   "tips": [
+    {
+      "date": "2026-12-30",
+      "day_of_week_ko": "수요일",
+      "directing_tip": {
+        "title": "단품 패키지에서 브랜드 CMF 시스템으로의 시선 확장",
+        "body": "개별 단상자의 화려한 가공에 매몰되면 라인업이 확장될 때 브랜드 아이덴티티가 급격히 분열됩니다. 총괄 디렉터는 특정 단품의 후가공보다 전 라인업을 관통하는 베이스 지류의 평량, 촉각적 텍스처, 그리고 인쇄 도수 기준을 규격화한 'CMF 가이드라인'을 먼저 수립해야 합니다.",
+        "action_item": "현재 진행 중인 단품 프로젝트의 지류와 박 가공이 10종 이상의 SKU로 확장되어도 시각적 질서가 유지되는지 점검할 것."
+      },
+      "ai_tip": {
+        "title": "물성 제어를 위한 노멀맵 기반 텍스처 프롬프팅",
+        "body": "패키지 렌더링 시 AI 모델에 단순히 '고급스러운 종이'를 요구하면 통제 불가능한 노이즈가 발생합니다. 'uncoated 350gsm cotton paper, debossed blind stamp, subtle paper fiber texture, raking light at 30 degrees'와 같이 평량, 가공 방식, 입사각을 물리 엔진 용어로 지정해야 목업 단계에서 양산 오차를 줄일 수 있습니다.",
+        "action_item": "목업 생성 프롬프트에 평량(gsm)과 조명 입사각(raking light angle) 파라미터를 추가해 지류 요철 테스트하기."
+      },
+      "is_sample": false
+    },
     {
       "date": "2026-12-29",
       "day_of_week_ko": "화요일",
@@ -42,5 +79,5 @@
       "is_sample": false
     }
   ],
-  "updated_at_kst": "2026-12-29 10:42 KST"
+  "updated_at_kst": "2026-12-30 09:56 KST"
 }
