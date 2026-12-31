@@ -491,8 +491,9 @@ select {
 .seed-badge {
   display: inline-flex;
   align-items: center;
-  height: 23px;
-  padding: 0 8px;
+  min-height: 24px;
+  padding: 3px 9px;
+  line-height: 1.35;
   border-radius: var(--seed-radius-r1-5);
   font-size: 11.5px;
   font-weight: 700;
@@ -502,6 +503,8 @@ select {
 .seed-badge.brand {
   background: var(--seed-color-bg-brand-weak);
   color: var(--seed-color-fg-brand);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .seed-badge.neutral {
@@ -764,9 +767,10 @@ select {
 
 .tip-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
 }
 
 .tip-title {

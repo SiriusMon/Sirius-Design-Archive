@@ -88,6 +88,68 @@ BRAND_ARCHETYPES = [
     ),
 ]
 
+DIRECTING_TIP_LENSES = [
+    (
+        "경영진·비디자이너 설득 & 비즈니스 언어",
+        "디자인 시안이나 리뉴얼을 '예쁨/취향'이 아니라 매출·전환·브랜드 자산·리스크 언어로 설득하고 승인받는 디렉팅 기술",
+    ),
+    (
+        "에이전시·외부 파트너 브리프 & 피드백 디렉팅",
+        "외주 스튜디오·포토그래퍼·인쇄소·3D 파트너에게 모호한 감상 대신 실행 가능한 크리에이티브 브리프와 피드백을 주는 법",
+    ),
+    (
+        "브랜드 아키텍처 & 라인업 확장 일관성",
+        "신제품 SKU·서브라인·콜라보가 늘어날 때 브랜드 핵심 시각 자산(로고·그리드·컬러·구조)을 흔들리지 않게 설계하는 기준",
+    ),
+    (
+        "제작 원가(MOQ) vs 감도 트레이드오프",
+        "예산·MOQ·납기 제약 안에서 어디에 비용을 집중하고 어디를 과감히 빼야 브랜드 고급감이 살아나는지 결정하는 노하우",
+    ),
+    (
+        "온·오프라인 옴니채널 브랜드 경험(BX) 통합",
+        "패키지 언박싱에서 끝내지 않고 상세페이지·자사몰·팝업 공간·배송 박스·CS 톤까지 하나의 브랜드 경험으로 묶는 총괄 시선",
+    ),
+    (
+        "디자인 팀 리딩·크리틱 문화 & 시스템화",
+        "개인의 감각에 의존하던 디자인 퀄리티를 팀의 리뷰 기준·가이드라인·아카이브 시스템으로 자산화하는 리더십 팁",
+    ),
+    (
+        "리브랜딩 타이밍 & 기존 고객 저항 관리",
+        "브랜드 리뉴얼 시 절대 건드리면 안 되는 고유 에셋과 과감히 버려야 할 낡은 요소를 구분하고 시장 반발을 줄이는 전략",
+    ),
+]
+
+AI_TIP_LENSES = [
+    (
+        "브랜드 리서치·경쟁사 시각 감사(Audit)",
+        "NotebookLM·Perplexity·Claude 등으로 카테고리 경쟁사 시각 코드·포지셔닝 공백·소비자 리뷰 인사이트를 빠르게 구조화하는 법",
+    ),
+    (
+        "카피라이팅·브랜드 보이스 & 패키지 문구",
+        "제품 네이밍·패키지 전면 카피·성분 스토리·다국어 톤앤매너를 브랜드 가이드에 맞춰 AI와 함께 다듬고 검증하는 법",
+    ),
+    (
+        "3D·구조·언박싱·공간 프리비즈",
+        "Vizcom·Krea·Runway·Spline AI 등으로 입체 형태·매장 진열·팝업 동선·언박싱 시퀀스를 촬영 전 빠르게 시뮬레이션하는 법",
+    ),
+    (
+        "타이포·컬러·디자인 시스템 토큰화",
+        "Figma AI·LLM 스크립트로 컬러 대비 검증, 다크모드/인쇄 별색 매핑, 타이포 스케일·컴포넌트 네이밍을 체계화하는 법",
+    ),
+    (
+        "제안서·경영진 피칭 & 시나리오 시각화",
+        "실제 사용 환경 합성 컷·라이프스타일 스토리보드·인터랙티브 웹 목업을 AI로 빠르게 만들어 의사결정 설득력을 높이는 법",
+    ),
+    (
+        "패키지 물성·지류·후가공 CMF 테스트",
+        "특수지·박·형압·코팅·조명별 질감 차이를 레퍼런스 이미지로 비교해 제작처 감리 전 커뮤니케이션 오차를 줄이는 법",
+    ),
+    (
+        "반복 실무 자동화 & 디자인 워크플로우",
+        "배리에이션 대량 생성·인쇄 전 오탈자/법적 표기사항 검수 자동화·레퍼런스 태깅 등 디자이너의 단순 반복 업무를 줄이는 법",
+    ),
+]
+
 
 def load_json(path: Path, default: Any) -> Any:
     if not path.exists():
@@ -904,9 +966,13 @@ def build_curation_prompt(
     today_kst: datetime,
     preferences_text: str,
     candidates: list[dict[str, Any]],
+    directing_lens: tuple[str, str],
+    ai_lens: tuple[str, str],
+    recent_tips: list[str],
 ) -> str:
     date_str = today_kst.strftime("%Y-%m-%d")
     day_ko = DAY_NAMES_KO[today_kst.weekday()]
+    recent_tips_block = "\n".join(f"- {t}" for t in recent_tips[:30]) or "- (아직 없음)"
     compact = [
         {
             "id": idx + 1,
@@ -930,12 +996,19 @@ def build_curation_prompt(
 [독자 프로필]
 {preferences_text}
 
+[오늘의 팁 필수 테마 (매일 순환 — 반드시 아래 지정 테마에 맞춰 작성)]
+- 디렉팅·브랜딩 팁 테마: **{directing_lens[0]}** ({directing_lens[1]})
+- AI × 디자인 팁 테마: **{ai_lens[0]}** ({ai_lens[1]})
+
+[최근 이미 다룬 실무·AI 팁 목록 (유사한 주제·소재·툴 조합 절대 반복 금지!)]
+{recent_tips_block}
+
 [작성 규칙]
 1. `articles`의 모든 사례는 반드시 [수집된 기사 후보]에 실제 존재하는 기사만 사용하세요. `source_url`과 `image_url`은 후보 값을 그대로 복사하세요.
 2. `articles`에는 총 6~8편을 선별하되, 6대 카테고리(`패키지·물성`, `브랜딩·전략`, `공간·로컬·전시`, `컬러·아트·엔터`, `제품·CMF`, `AI·워크플로우`)가 폭넓게 골고루 담기도록 하고, 국내 기사도 좋은 글이 있으면 1~2편 이상 포함하세요.
 3. `daily_tips`:
-   - `directing_tip`: 패키지 디자이너가 브랜딩·전사 디자인 총괄(CD)로 성장할 때 실무·의사결정·브랜드 일관성·에이전시 디렉팅에 바로 써먹는 날카로운 팁 1개
-   - `ai_tip`: 패키지 목업·지류/CMF 테스트·브랜딩 리서치·컬러 팔레트 탐색 등에 AI를 교차 활용하는 구체적 실무 팁 1개
+   - 반드시 위 **[오늘의 팁 필수 테마]**에 맞춰 작성하고, **[최근 이미 다룬 실무·AI 팁 목록]**과 겹치는 소재(예: 지류·엠보스 프롬프트 반복 등)는 절대 피하세요.
+   - `ai_tip.tool_or_keyword`는 배지 1줄에 깔끔하게 들어가도록 **18자 이내의 짧은 툴명/키워드 1~2개**만 적고 괄호 부연설명은 쓰지 마세요 (예: `NotebookLM`, `Figma AI`, `Vizcom`, `Claude Artifacts`).
 4. AI 특유의 상투어("따뜻한 모닝 커피", "~의 정수", "~를 선사합니다", "눈길을 사로잡는", "완벽한 조화")는 절대 쓰지 말고, 담백하고 밀도 높은 크리에이티브 디렉터 문체로 작성하세요.
 5. 순수 JSON 객체 하나만 반환하세요.
 
@@ -950,9 +1023,9 @@ def build_curation_prompt(
     }},
     "ai_tip": {{
       "title": "실용적인 AI × 디자인 팁 제목",
-      "tool_or_keyword": "관련 툴 또는 키워드",
-      "body": "패키지·브랜딩·디렉팅 실무에서 AI를 교차 활용하는 구체적 방법 2~3문장",
-      "action_item": "바로 시도해 볼 구체적인 활용법 또는 프롬프트 방향 한 줄"
+      "tool_or_keyword": "짧은 툴명 또는 키워드 (18자 이내, 괄호 설명 금지)",
+      "body": "오늘 지정된 AI 테마를 실무에 바로 적용하는 구체적 방법 2~3문장",
+      "action_item": "바로 시도해 볼 구체적인 활용법 또는 워크플로우 한 줄"
     }}
   }},
   "articles": [
@@ -1209,10 +1282,25 @@ def main() -> int:
     )
 
     archetype_name, archetype_desc = BRAND_ARCHETYPES[(edition_num - 1) % len(BRAND_ARCHETYPES)]
+    directing_lens = DIRECTING_TIP_LENSES[(edition_num - 1) % len(DIRECTING_TIP_LENSES)]
+    ai_lens = AI_TIP_LENSES[(edition_num - 1) % len(AI_TIP_LENSES)]
+
+    recent_tips: list[str] = []
+    for entry in index_data.get("tips", []):
+        if entry.get("is_sample") or entry.get("date") == date_str:
+            continue
+        dt = entry.get("directing_tip") or {}
+        at = entry.get("ai_tip") or {}
+        if dt.get("title"):
+            recent_tips.append(f"[디렉팅] {dt['title']}")
+        if at.get("title"):
+            kw = f" ({at['tool_or_keyword']})" if at.get("tool_or_keyword") else ""
+            recent_tips.append(f"[AI] {at['title']}{kw}")
 
     print(
         f"[INFO] Starting Sirius Design Archive #{edition_num} for {date_str} "
-        f"(lookback={lookback_hours}h, brand_archetype='{archetype_name}')"
+        f"(lookback={lookback_hours}h, brand_archetype='{archetype_name}', "
+        f"directing_lens='{directing_lens[0]}', ai_lens='{ai_lens[0]}')"
     )
     candidates, ok_sources = fetch_feed_articles(sources, lookback_hours, seen_url_set)
     print(f"[INFO] Collected {len(candidates)} balanced candidates from {ok_sources}/{len(sources)} feeds")
@@ -1232,7 +1320,9 @@ def main() -> int:
         preferred_model = os.environ.get("GEMINI_MODEL", "").strip() or None
 
         # Call 1: Curate 6-category articles + Directing Tip + AI Tip
-        curation_prompt = build_curation_prompt(today_kst, preferences_text, candidates)
+        curation_prompt = build_curation_prompt(
+            today_kst, preferences_text, candidates, directing_lens, ai_lens, recent_tips
+        )
         curated, gemini_endpoint, _ = call_gemini_json(
             curation_prompt, api_key, preferred_model=preferred_model, use_google_search=False
         )
