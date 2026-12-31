@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-31",
+      "day_of_week_ko": "목요일",
+      "edition_number": 3,
+      "headline": "본질적 물성과 시스템으로 증명하는 브랜드 밀도",
+      "brand_name": "Nothing (낫싱)",
+      "brand_archetype": "신세대 열풍 & 현재",
+      "article_count": 7,
+      "is_sample": false
+    },
+    {
       "date": "2026-12-30",
       "day_of_week_ko": "수요일",
       "edition_number": 2,
@@ -22,6 +32,18 @@
     }
   ],
   "brands": [
+    {
+      "date": "2026-12-31",
+      "day_of_week_ko": "목요일",
+      "brand_name": "Nothing (낫싱)",
+      "archetype": "신세대 열풍 & 현재",
+      "industry": "컨슈머 테크 · 하드웨어 CMF · 패키지 디자인",
+      "founded_origin": "2020년 · 영국 런던",
+      "iconic_signature": "투명 하우징 너머 드러난 내부 기계 구조와 글리프(Glyph) LED, 담뱃갑처럼 뜯는 티어 스트립 종이 패키지",
+      "cd_takeaway": "패키지와 CMF는 단순한 제품 보호재나 외관 처리가 아니라, 사용자가 브랜드의 철학을 0초 만에 물리적으로 납득하게 만드는 가장 결정적인 접점입니다.\n\n초고사양 스펙 경쟁에 매몰되지 않더라도 패키지의 개봉 제스처(물성의 파괴)와 소재의 투명성 같은 강력한 '물리적 의식(Ritual)'을 설계하면, 거대 독점 기업이 장악한 시장에서도 확고한 팬덤을 단숨에 구축할 수 있습니다.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Nothing_ear_%281%29_earphones_%28black%29.jpg/1280px-Nothing_ear_%281%29_earphones_%28black%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "is_sample": false
+    },
     {
       "date": "2026-12-30",
       "day_of_week_ko": "수요일",
@@ -48,6 +70,22 @@
     }
   ],
   "tips": [
+    {
+      "date": "2026-12-31",
+      "day_of_week_ko": "목요일",
+      "directing_tip": {
+        "title": "단품 패키지 그래픽을 넘어선 '선반 점유율과 브랜드 아키텍처' 동기화",
+        "body": "패키지 디자이너가 CD로 확장할 때 가장 경계해야 할 지점은 단일 지목업의 시각적 완성도에 매몰되는 것입니다. 제품이 매대에 놓였을 때 인접 SKU와의 페이싱(Facing) 규칙, 원거리 식별용 앵커 컬러, 10미터 밖에서 인식되는 실루엣 규격이 전사 브랜드 시스템과 일치하는지 먼저 검증해야 합니다.",
+        "action_item": "신규 패키지 시안을 승인하기 전, 실제 판매 채널 매대 사진에 합성해 브랜드 로고 가독성과 인접 제품 대비 시각적 블록 형성 여부를 확인하세요."
+      },
+      "ai_tip": {
+        "title": "생성형 AI로 지류 평량 및 후가공 엠보스 텍스처 프리비즈 생성하기",
+        "tool_or_keyword": "Midjourney v6 / Magnific AI (CMF Macro Texture Prompting)",
+        "body": "클라이언트나 제작처에 지류 질감과 박 인쇄(Foil Stamping) 감도를 설득할 때 고해상도 3D 렌더링 세팅 시간을 대폭 단축할 수 있습니다. 지류 고유의 평량(gsm), 코튼 함유율, 압형 깊이(Debossing depth), 비코팅 질감을 매크로 클로즈업 프롬프트로 생성해 무드보드와 감리 레퍼런스로 교차 검증합니다.",
+        "action_item": "프롬프트 말미에 `macro shot, 350gsm uncoated cotton paper texture, deep blind deboss, raking studio lighting --v 6.0`을 추가해 인쇄 감리용 물성 시안을 뽑아보세요."
+      },
+      "is_sample": false
+    },
     {
       "date": "2026-12-30",
       "day_of_week_ko": "수요일",
@@ -79,5 +117,5 @@
       "is_sample": false
     }
   ],
-  "updated_at_kst": "2026-12-30 09:56 KST"
+  "updated_at_kst": "2026-12-31 09:11 KST"
 }
