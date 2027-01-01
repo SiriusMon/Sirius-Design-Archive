@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2027-01-01",
+      "day_of_week_ko": "금요일",
+      "edition_number": 4,
+      "headline": "물성의 촉각성과 시스템적 절제가 만드는 브랜드 밀도",
+      "brand_name": "The Body Shop (더바디샵)",
+      "brand_archetype": "흥망성쇠 해부",
+      "article_count": 7,
+      "is_sample": false
+    },
+    {
       "date": "2026-12-31",
       "day_of_week_ko": "목요일",
       "edition_number": 3,
@@ -32,6 +42,18 @@
     }
   ],
   "brands": [
+    {
+      "date": "2027-01-01",
+      "day_of_week_ko": "금요일",
+      "brand_name": "The Body Shop (더바디샵)",
+      "archetype": "흥망성쇠 해부",
+      "industry": "코스메틱 · 패키지 · 리테일",
+      "founded_origin": "1976년 · 영국 브라이턴",
+      "iconic_signature": "화려한 겉포장을 거부한 짙은 녹색 앰버 보틀과 원형 바디 버터 팟",
+      "cd_takeaway": "브랜드의 신념(Purpose)은 훌륭한 출발점이지만 영구적인 해자가 될 수 없으며, 시대가 요구하는 미학적 물성과 패키지 언어로 끊임없이 재해석되어야 합니다.\n\n지속가능성을 표방하더라도 그것이 저가 플라스틱 용기나 방치된 진열대로 비치는 순간, 소비자는 숭고한 철학 대신 '도덕적 피로감'과 '촌스러움'을 먼저 읽어냅니다.\n\n패키지 디자이너에서 CD로 확장하는 과정에서 경계해야 할 함정은 '의미가 좋으니 겉모습은 이해해 줄 것'이라는 안일한 착각입니다.\n\n아무리 위대한 스토리라도 손에 쥐었을 때의 지류·용기 질감, 인쇄 타이포그래피의 밀도, 공간에서 마주하는 시각적 긴장감이 결여되면 결국 대체 가능한 상품으로 도태됩니다.",
+      "image_url": "https://i.guim.co.uk/img/media/a723dc63b931214a3883a5672d37fa19a318a11b/0_116_3500_2101/master/3500.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctYWdlLTIwMjUucG5n&enable=upscale&s=2be0abf5bea2e5e80d1ad407405ac97f",
+      "is_sample": false
+    },
     {
       "date": "2026-12-31",
       "day_of_week_ko": "목요일",
@@ -70,6 +92,22 @@
     }
   ],
   "tips": [
+    {
+      "date": "2027-01-01",
+      "day_of_week_ko": "금요일",
+      "directing_tip": {
+        "title": "제작 원가와 감도의 교환: 터치포인트 압축 전략",
+        "body": "한정된 예산과 높은 MOQ 환경에서는 지류 전체의 고급화나 다채로운 후가공을 포기하고, 사용자가 개봉 시 가장 먼저 쥐는 단 하나의 지점(오프닝 탭, 봉인 라벨, 이너 트레이 등)에만 고밀도 가공을 집중해야 합니다. 기성 지함 구조를 그대로 채택해 금형 비용을 0원으로 묶는 대신, 1도 별색 실크스크린이나 볼륨감 있는 형압 라벨 하나로 브랜드의 긴장감을 끌어올리는 것이 상업적 타당성을 확보하는 디렉팅입니다.",
+        "action_item": "단품 견적서에서 전체 박스 커스텀 비용을 기성 지함으로 돌리고, 절감액을 인터랙션 라벨 1종의 물성에 재배분해 보세요."
+      },
+      "ai_tip": {
+        "title": "LLM 스크립트를 통한 인쇄 별색·디지털 토큰 동기화",
+        "tool_or_keyword": "Figma Variables",
+        "body": "Figma Variables와 LLM API 스크립트를 연동하면 화면용 HEX/RGB 컬러 토큰에 대응하는 PANTONE 별색 코드와 허용 델타E(ΔE) 오차 범위를 자동으로 매핑할 수 있습니다. 스크립트 프롬프트에 인쇄 용지(Coated/Uncoated) 흡수율 기준을 규칙으로 정의해 두면, 화면과 인쇄물 간의 조색 오류를 프리프레스 단계 이전에 자동으로 검출해 시스템 네이밍 규약으로 정리해 줍니다.",
+        "action_item": "브랜드 팔레트 JSON 파일에 인쇄용 PANTONE 매핑 키를 추가하고 토큰 네이밍을 1:1로 정렬하세요."
+      },
+      "is_sample": false
+    },
     {
       "date": "2026-12-31",
       "day_of_week_ko": "목요일",
@@ -117,5 +155,5 @@
       "is_sample": false
     }
   ],
-  "updated_at_kst": "2026-12-31 09:11 KST"
+  "updated_at_kst": "2027-01-01 11:48 KST"
 }
